@@ -3,6 +3,9 @@ Created on Mar 19, 2024
 
 @author: CyberiaResurrection
 """
+import os
+import sys
+
 import numpy as np
 
 from PyRoute.DeltaDebug.DeltaDictionary import SectorDictionary, DeltaDictionary
@@ -149,6 +152,8 @@ class testDistanceGraph(baseTest):
                 self.assertEqual(expected[i], actual[i])
 
     def test_weight_reordering_during_lighten_edge(self) -> None:
+        workdir = os.getcwd()
+        print(workdir, file=sys.stderr)
         sourcefile = self.unpack_filename('DeltaFiles/edge_argsort_ordering/Zarushagar.sec')
         galaxy, graph, _, _ = self._setup_graph(sourcefile)
 
